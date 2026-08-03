@@ -219,7 +219,7 @@ def parse_price(raw_price):
 
 @st.cache_data(show_spinner=False, ttl=600)
 def compare(prd_name):
-    client = serpapi.Client(api_key="5fa80b7761e7ef25cd99abf2c039b009887e7ddd677dbd6723826a91f09f8bd7")
+    client = serpapi.Client(api_key=st.secrets["SERPAPI_KEY"])
     results = client.search({
         "engine": "google_shopping",
         "q": prd_name,
